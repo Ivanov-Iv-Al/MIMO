@@ -1,0 +1,203 @@
+\documentclass[a4paper,14pt,oneside,openany]{memoir}
+
+%%% Поля, отступы и межстрочный интервал %%%
+\usepackage[left=30mm, right=15mm, top=20mm, bottom=20mm]{geometry}
+\pagestyle{plain}
+\parindent=1.25cm
+\usepackage{indentfirst}
+
+%%% Языковые параметры и шрифты (компилировать в XeLaTeX или LuaLaTeX) %%%
+\usepackage[english, russian]{babel}
+\babelfont[russian]{rm}{Times New Roman}
+\babelfont[russian]{tt}{Courier New}
+
+%%% Стиль заголовков и подзаголовков %%%
+\setsecnumdepth{subsection}
+\renewcommand*{\chapterheadstart}{}
+\renewcommand*{\printchaptername}{}
+\renewcommand*{\printchapternum}{}
+\renewcommand*{\chapnumfont}{\normalfont\bfseries}
+\renewcommand*{\afterchapternum}{\hspace{1em}}
+\renewcommand*{\printchaptertitle}{\normalfont\bfseries\centering\MakeUppercase}
+\setbeforesecskip{20pt}
+\setaftersecskip{20pt}
+\setsecheadstyle{\raggedright\normalfont\bfseries}
+\setbeforesubsecskip{20pt}
+\setaftersubsecskip{20pt}
+\setsubsecheadstyle{\raggedright\normalfont\bfseries}
+
+%%% Выравнивание и переносы %%%
+\tolerance 1414
+\hbadness 1414
+\emergencystretch 1.5em
+\hfuzz 0.3pt
+\vfuzz \hfuzz
+\clubpenalty=10000
+\widowpenalty=10000
+\brokenpenalty=4991
+
+%%% ГОСТ-перечисления %%%
+\makeatletter
+    \def\russian@Alph#1{\ifcase#1\or
+       А\or Б\or В\or Г\or Д\or Е\or Ж\or
+       И\or К\or Л\or М\or Н\or
+       П\or Р\or С\or Т\or У\or Ф\or Х\or
+       Ц\or Ш\or Щ\or Э\or Ю\or Я\else\xpg@ill@value{#1}{russian@Alph}\fi}
+    \def\russian@alph#1{\ifcase#1\or
+       а\or б\or в\or г\or д\or е\or ж\or
+       и\or к\or л\or м\or н\or
+       п\or р\or с\or т\or у\or ф\or х\or
+       ц\or ш\or щ\or э\or ю\or я\else\xpg@ill@value{#1}{russian@alph}\fi}
+\makeatother
+
+%%% Оформление рисунков и таблиц %%%
+\usepackage{graphicx, caption, subcaption}
+\graphicspath{{images/}}
+\captionsetup[figure]{font=small, width=\textwidth, name=Рисунок, justification=centering}
+\captionsetup[subfigure]{font=small}
+\captionsetup[table]{singlelinecheck=false,font=small,width=\textwidth,justification=justified}
+\captiondelim{ --- }
+\setkeys{Gin}{width=\textwidth}
+\renewcommand{\thesubfigure}{\asbuk{subfigure}}
+\usepackage[section]{placeins}
+
+%%% Списки и счетчики %%%
+\usepackage{enumitem}
+\renewcommand*{\labelitemi}{\normalfont{--}}
+\makeatletter
+    \AddEnumerateCounter{\asbuk}{\russian@alph}
+\makeatother
+\renewcommand{\labelenumii}{\asbuk{enumii})}
+\renewcommand{\labelenumiii}{\arabic{enumiii})}
+\setlist{noitemsep, leftmargin=*}
+\setlist[1]{labelindent=\parindent}
+\setlist[2]{leftmargin=\parindent}
+\setlist[3]{leftmargin=\parindent}
+
+\counterwithout{figure}{chapter}
+\counterwithout{equation}{chapter}
+\counterwithout{table}{chapter}
+
+%%% Математика и листинги %%%
+\usepackage{amsmath, amssymb}
+\usepackage{icomma}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black
+}
+
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{red},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    numbersep=5pt,
+    backgroundcolor=\color{white},
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    frame=single,
+    rulecolor=\color{black},
+    tabsize=4,
+    captionpos=b,
+    breaklines=true,
+    breakatwhitespace=true,
+    morekeywords={True, False, None}
+}
+
+\begin{document}
+
+%%% Титульный лист %%%
+\begin{titlingpage}
+    \centering
+    {\normalsize
+    Федеральное государственное образовательное бюджетное учреждение высшего образования \\
+    «Сибирский государственный университет телекоммуникаций и информатики» \\
+    (ФГОБУ ВО «СибГУТИ») \par}
+    
+    \vspace{2cm}
+    \begin{flushright}
+        Кафедра ТС и ВС
+    \end{flushright}
+    
+    \vspace{4cm}
+    {\Large \textbf{Отчет по практической работе} \par}
+    \vspace{0.5cm}
+    {\large Пропускная способность канала SU-MIMO \par}
+    
+    \vspace{4cm}
+    \begin{flushright}
+        Выполнил: студент группы ИА-332
+        Иванов И.А.
+
+        Проверил: преподаватель 
+        Калачиков А.А.
+    \end{flushright}
+    
+    \vfill
+    {\normalsize Новосибирск 2026 \par}
+\end{titlingpage}
+
+\setcounter{page}{2}
+\OnehalfSpacing*
+
+\section{Цель работы}
+Целью работы является изучение прекодирования сигналов в системе SU-MIMO. В ходе работы моделируется формирование и прием сигналов с вычислением и применением оптимальных весовых векторов прекодирования и комбинирования.
+
+\section{Теоретические сведения и расчетные соотношения}
+Матрица узкополосного многолучевого канала MIMO с $N_r$ приемными, $N_t$ передающими антеннами и $N_p$ лучами моделируется в виде:
+\begin{equation}
+    \mathbf{H} = \sum_{l=1}^{N_p} \alpha_l \mathbf{a}_r(\theta_l^r) \mathbf{a}_t^T(\theta_l^t),
+\end{equation}
+где $\mathbf{u}_l = \frac{1}{\sqrt{N_r}}\mathbf{a}_r(\theta_l^r)$ и $\mathbf{v}_l = \frac{1}{\sqrt{N_t}}\mathbf{a}_t(\theta_l^t)$ — нормированные управляющие векторы приемной и передающей антенных решеток (АР).
+
+На основе сингулярного разложения матрицы канала $\mathbf{H} = \mathbf{U}\mathbf{\Sigma}\mathbf{V}^*$ определяются оптимальные весовые векторы для повышения отношения сигнал/шум (SNR) на передающей и приемной сторонах:
+\begin{equation}
+    \mathbf{w}_{tx} = \mathbf{v}_1^*, \quad \mathbf{w}_{rx} = \mathbf{u}_1^*,
+\end{equation}
+где $\mathbf{v}_1$ и $\mathbf{u}_1$ — правый и левый сингулярные векторы, соответствующие максимальному сингулярному числу $\sigma_1$.
+
+\section{Ход работы и результаты моделирования}
+В рамках моделирования выполнены следующие этапы:
+\begin{enumerate}
+    \item Численно определены управляющие векторы для линейной АР из $N = 8$ элементов с шагом $d = \lambda/2$ и проверено условие их ортогональности ($\mathbf{a}_1^* \mathbf{a}_2 = 0$).
+    \item Сформирована матрица канала для $N_p = 20$ лучей со случайными углами передачи в диапазоне $(-30^\circ, 30^\circ)$ и приема в диапазоне $(-60^\circ, 60^\circ)$ с учетом нормирования управляющих векторов.
+    \item Вычислено SVD матрицы канала, определены ранг канала, максимальное сингулярное число $\sigma_{\max}$ и оптимальные весовые векторы $\mathbf{w}_{tx}$ и $\mathbf{w}_{rx}$.
+    \item Сформирован блок из $10^4$ бит, выполнена модуляция QPSK с нормировкой средней мощности символов к $1$, учтены потери распространения в канале $40$~дБ и добавлен нормальный шум при $\text{SNR} = 10$~дБ.
+\end{enumerate}
+
+На рисунке~\ref{fig:pr1_const} представлены сигнальные диаграммы принятого сигнала на одном антенном элементе и на выходе схемы когерентного сложения при $\text{SNR} = 10$~дБ.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.95\textwidth]{pr1_constellation.png}
+    \caption{Сигнальные диаграммы на одном элементе АР и на выходе схемы сложения при $\text{SNR} = 10$~дБ}
+    \label{fig:pr1_const}
+\end{figure}
+
+На рисунке~\ref{fig:pr1_ser} приведены зависимости вероятности символьной ошибки $P = f(\text{SNR})$ в диапазоне $0\text{--}12$~дБ для приема на одиночную антенну (SISO) и на 8-элементную антенную решетку в режиме beamforming.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pr1_ser.png}
+    \caption{Вероятность символьной ошибки $P = f(\text{SNR})$ для одной антенны и АР $8\times 8$}
+    \label{fig:pr1_ser}
+\end{figure}
+
+\section{Выводы}
+В ходе моделирования системы SU-MIMO размером $8\times 8$ установлено, что применение оптимальных весовых векторов $\mathbf{w}_{tx}$ и $\mathbf{w}_{rx}$, вычисленных через SVD канала, обеспечивает когерентное сложение сигналов на приеме и фокусировку излучения на передаче. Это дает существенный энергетический выигрыш по сравнению с одноантенным приемом (SISO), что наглядно подтверждается уменьшением дисперсии точек на сигнальном созвездии (рисунок~\ref{fig:pr1_const}) и смещением кривой вероятности ошибки влево (рисунок~\ref{fig:pr1_ser}).
+
+\newpage
+\section*{Приложение. Листинг программы}
+\SingleSpacing
+\lstinputlisting{lb6.py}
+
+\end{document}
